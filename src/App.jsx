@@ -9,6 +9,10 @@ import ShoppingCart from './exercises/03-shopping-cart/ShoppingCart.jsx'
 import ThemeApp from './exercises/04-theme-context/Theme.jsx'
 import Stopwatch from './exercises/05-stopwatch/Stopwatch.jsx'
 import TodoList from './exercises/06-bug-hunt/TodoList.jsx'
+import { FocusableInput, PinInput } from './exercises/07-focus-refs/FocusRefs.jsx'
+import ProductList from './exercises/08-product-voting/ProductVoting.jsx'
+import UserTable from './exercises/09-user-table/UserTable.jsx'
+import ModalApp from './exercises/10-modal-portal/Modal.jsx'
 
 function CharacterPointsCompare() {
   return (
@@ -64,6 +68,39 @@ const TODOS = [
   { id: 3, text: 'Read book', done: false },
 ]
 
+function FocusRefsDemo() {
+  const [shouldFocus, setShouldFocus] = useState(false)
+  return (
+    <div>
+      <button onClick={() => setShouldFocus(true)}>Focus it</button>
+      <FocusableInput shouldFocus={shouldFocus} />
+      <hr />
+      <PinInput length={4} onComplete={(code) => console.log('PIN complete:', code)} />
+    </div>
+  )
+}
+
+const VOTING_PRODUCTS = [
+  { id: 1, name: 'Apple', votes: 2 },
+  { id: 2, name: 'Bread', votes: 5 },
+  { id: 3, name: 'Coffee', votes: 2 },
+]
+
+const TABLE_USERS = [
+  ['Lucas Pereira', 'lucas@corp.pt', 'Viewer'],
+  ['Ana Silva', 'ana@corp.pt', 'Admin'],
+  ['Joana Ferreira', 'joana@corp.pt', 'Editor'],
+  ['Bruno Costa', 'bruno@corp.pt', 'Viewer'],
+  ['Hugo Martins', 'hugo@corp.pt', 'Editor'],
+  ['Carla Sousa', 'carla@corp.pt', 'Viewer'],
+  ['Inês Rocha', 'ines@corp.pt', 'Admin'],
+  ['Diogo Santos', 'diogo@mail.com', 'Viewer'],
+  ['Kevin Lopes', 'kevin@corp.pt', 'Viewer'],
+  ['Eva Gomes', 'eva@corp.pt', 'Editor'],
+  ['Gonçalo Dias', 'goncalo@corp.pt', 'Viewer'],
+  ['Filipa Nunes', 'filipa@corp.pt', 'Viewer'],
+].map(([name, email, role], i) => ({ id: i + 1, name, email, role }))
+
 const EXERCISES = {
   'Character points': () => <CharacterPointsCompare />,
   '01 Signup form': () => <SignupForm onSubmit={(values) => alert(JSON.stringify(values))} />,
@@ -72,6 +109,10 @@ const EXERCISES = {
   '04 Theme context': () => <ThemeApp />,
   '05 Stopwatch': () => <Stopwatch />,
   '06 Bug hunt': () => <TodoList initialTodos={TODOS} />,
+  '07 Focus and refs': () => <FocusRefsDemo />,
+  '08 Product voting': () => <ProductList products={VOTING_PRODUCTS} />,
+  '09 User table': () => <UserTable users={TABLE_USERS} />,
+  '10 Modal portal': () => <ModalApp />,
 }
 
 export default function App() {

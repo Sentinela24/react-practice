@@ -2,14 +2,18 @@
 
 Each folder has a task (`README.md`), a starter component for you to complete, and hidden-test-style tests. Solutions are in each `solution/` folder; try not to peek until you're done.
 
-| #   | Exercise      | Topics                                                           | Time   |
-| --- | ------------- | ---------------------------------------------------------------- | ------ |
-| 01  | Signup form   | controlled inputs, validation, submit, derived state             | 20 min |
-| 02  | User profile  | `useEffect` data fetching, loading/error, retry, race conditions | 20 min |
-| 03  | Shopping cart | `useReducer`, immutable updates, derived totals                  | 25 min |
-| 04  | Theme context | `createContext`/`useContext`, custom hook, prop drilling         | 20 min |
-| 05  | Stopwatch     | intervals, effect cleanup, stale closures                        | 20 min |
-| 06  | Bug hunt      | debugging: mutation, duplicated state, keys, uncontrolled inputs | 20 min |
+| #   | Exercise            | Topics                                                              | Time   |
+| --- | ------------------- | ------------------------------------------------------------------- | ------ |
+| 01  | Signup form         | controlled inputs, validation, submit, derived state                | 20 min |
+| 02  | User profile        | `useEffect` data fetching, loading/error, retry, race conditions    | 20 min |
+| 03  | Shopping cart       | `useReducer`, immutable updates, derived totals                     | 25 min |
+| 04  | Theme context       | `createContext`/`useContext`, custom hook, prop drilling            | 20 min |
+| 05  | Stopwatch           | intervals, effect cleanup, stale closures                           | 20 min |
+| 06  | Bug hunt            | debugging: mutation, duplicated state, keys, uncontrolled inputs    | 20 min |
+| 07  | Focus and refs      | `useRef` on DOM elements, focus management, keyboard events         | 25 min |
+| 08  | Product voting      | callbacks to a parent, derived sorting, `React.memo`, `useCallback` | 25 min |
+| 09  | User table          | search, filter, sort, pagination, `useMemo`                         | 30 min |
+| 10  | Modal with a portal | `createPortal`, global listeners, focus return and trapping         | 30 min |
 
 ## Commands
 
