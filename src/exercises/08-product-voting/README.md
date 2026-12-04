@@ -6,7 +6,7 @@
 
 ## Part 1: behaviour
 
-`ProductList({ products, onProductRender })` receives `products`: an array of `{ id, name, votes }`. It owns the vote counts; each `Product` only reports clicks back up.
+`ProductList({ products, onProductRender })` receives `products`: an array of `{ id, name, votes }`. `ProductList` keeps every product's vote count in its own state. `Product` has no state: it displays the `votes` it's given and calls `onVote` when a button is clicked, and `ProductList` updates the count.
 
 1. Render the products in a `<ul>`, each as a `Product`.
 2. `Product({ id, name, votes, onVote, onRender })` renders an `<li>` containing:
