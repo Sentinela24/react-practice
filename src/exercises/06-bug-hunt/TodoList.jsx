@@ -5,21 +5,30 @@ export default function TodoList({ initialTodos = [] }) {
   const [todos, setTodos] = useState(initialTodos)
   const [text, setText] = useState('')
   const [filter, setFilter] = useState('all')
-  const [itemsLeft, setItemsLeft] = useState(initialTodos.filter((t) => !t.done).length)
+  //const [itemsLeft, setItemsLeft] = useState(initialTodos.filter((t) => !t.done).length)
+  let itemsLeft = todos.filter((t) => !t.done).length
 
   const addTodo = (e) => {
     e.preventDefault()
     const value = text.trim()
     if (!value) return
-    todos.push({ id: Date.now(), text: value, done: false })
-    setTodos(todos)
+    //todos.push({ id: Date.now(), text: value, done: false })
+    //setTodos(todos)
+    setTodos([...todos, { id: Date.now(), text: value, done: false }])
     setText('')
   }
 
   const toggleTodo = (id) => {
-    const todo = todos.find((t) => t.id === id)
-    setItemsLeft(todo.done ? itemsLeft + 1 : itemsLeft - 1)
-    setTodos(todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
+    setTodos((prevTodos) =>
+      prevTodos.map((t) => {
+        if (t.id === id) {
+          const updatedTodo = { ...t, done: !t.done }
+
+          return updatedTodo
+        }
+        return t
+      }),
+    )
   }
 
   const deleteTodo = (id) => {
@@ -28,7 +37,7 @@ export default function TodoList({ initialTodos = [] }) {
 
   const visibleTodos = todos.filter((todo) => {
     if (filter === 'active') return !todo.done
-    if (filter === 'completed') return (todo.done = true)
+    if (filter === 'completed') return todo.done === true
     return true
   })
 
@@ -41,12 +50,12 @@ export default function TodoList({ initialTodos = [] }) {
       </form>
 
       <ul>
-        {visibleTodos.map((todo, index) => (
-          <li key={index}>
+        {visibleTodos.map((todo) => (
+          <li key={todo.id}>
             <input
               type="checkbox"
               aria-label={todo.text}
-              defaultChecked={todo.done}
+              checked={todo.done}
               onChange={() => toggleTodo(todo.id)}
             />
             {todo.text}
